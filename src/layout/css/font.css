@@ -1,0 +1,78 @@
+@charset "utf-8";
+
+/* Noto Sans KR */
+@font-face {
+    font-family: 'Noto Sans KR Regular';
+    src: url('../resource/font/notokr-regular.woff') format('woff'),
+    url('../resource/font/notokr-regular.ttf') format('truetype');
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto Sans KR Medium';
+    src: url('../resource/font/notokr-medium.woff') format('woff'),
+    url('../resource/font/notokr-medium.ttf') format('truetype');
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto Sans KR Bold';
+    src: url('../resource/font/notokr-bold.woff') format('woff'),
+    url('../resource/font/notokr-bold.ttf') format('truetype');
+    font-style: normal;
+}
+
+
+/* Nanum Gothic */
+@font-face {
+    font-family: 'Nanum Gothic Regular';
+    src: url('../resource/font/NanumGothic-Regular.woff') format('woff'),
+    url('../resource/font/NanumGothic-Regular.ttf') format('truetype');
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Nanum Gothic Bold';
+    src: url('../resource/font/NanumGothic-Bold.woff') format('woff'),
+    url('../resource/font/NanumGothic-Bold.ttf') format('truetype');
+    font-style: normal;
+}
+
+
+/* Lato + Noto 동시에 적용 */
+@font-face {
+    font-family: 'Noto Sans KR Regular';
+    src: url('../resource/font/Lato-Regular.woff') format('woff'),
+    url('../resource/font/Lato-Regular.ttf') format('truetype');
+    font-style: normal;
+    unicode-range: U+0041-005A, U+0061-007A, U+0030-0039; /* Only English, Number */
+}
+@font-face {
+    font-family: 'Noto Sans KR Medium';
+    src: url('../resource/font/Lato-Bold.woff') format('woff'),
+    url('../resource/font/Lato-Bold.ttf') format('truetype');
+    font-style: normal;
+    unicode-range: U+0041-005A, U+0061-007A, U+0030-0039; /* Only English, Number */
+}
+@font-face {
+    font-family: 'Noto Sans KR Bold';
+    src: url('../resource/font/Lato-Bold.woff') format('woff'),
+    url('../resource/font/Lato-Bold.ttf') format('truetype');
+    font-style: normal;
+    unicode-range: U+0041-005A, U+0061-007A, U+0030-0039; /* Only English, Number */
+}
+
+/* Lato + Nanum 동시에 적용 */
+@font-face {
+    font-family: 'Nanum Gothic Regular';
+    src: url('../resource/font/Lato-Regular.woff') format('woff'),
+    url('../resource/font/Lato-Regular.ttf') format('truetype');
+    font-style: normal;
+    unicode-range: U+0041-005A, U+0061-007A, U+0030-0039; /* Only English, Number */
+}
+@font-face {
+    font-family: 'Nanum Gothic Bold';
+    src: url('../resource/font/Lato-Bold.woff') format('woff'),
+    url('../resource/font/Lato-Bold.ttf') format('truetype');
+    font-style: normal;
+    unicode-range: U+0041-005A, U+0061-007A, U+0030-0039; /* Only English, Number */
+}

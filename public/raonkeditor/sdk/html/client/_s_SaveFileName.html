@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>K Editor Developer Manual</title>
+    <meta http-equiv="Content-Type" content="text/html;">
+    <meta http-equiv="Content-Style-Type" content="text/css">
+    <link href="../../css/sdkContents.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+   <div class="raonkhelp_content_right">
+        <div class="right_con">
+            <h3 class="title">K Editor :: SaveFileName</h3>
+            <p class="ttl">XML : &#60;save_file_name&#62;.....&#60;/save_file_name&#62;, Script : SaveFileName</p>
+            <p class="txt">
+                <b>Script 설정이 우선 적용됩니다..</b><br />
+                작성내용을 파일로 저장시 기본으로 지정되는 파일 이름을 변경합니다.
+            </p>
+            <p class="mttl01">remarks</p>
+            <p class="txt">
+                기본값은 "keditor.html" 입니다.<br />
+                값 지정시 파일명과 확장자까지 입력합니다.
+            </p>
+            <p class="mttl01">sample code</p>
+            <div class="cord">
+                <pre class="pre">
+<b>작성내용을 파일로 저장시 저장할 파일 이름을 RAON.txt로 저장합니다. </b>
+
+<b>XML</b>
+
+.....
+&#60;setting&#62;
+    .....
+    &#60;save_file_name&#62;RAON.txt&#60;/save_file_name&#62;
+    .....
+&#60;/setting&#62;
+.....
+
+<b>Script</b>
+
+&#60;script type="text/javascript" src="raonkeditor/js/raonkeditor.js"&#62;&#60;/script&#62;	
+ 
+&#60;!-- ..... 생략 ..... --&#62;
+ 
+&#60;div style="width:900px;height:550px"&#62;   
+    &#60;script type="text/javascript"&#62;
+        var raonkParam = {
+            .....
+            SaveFileName: 'RAON.txt'
+        }
+
+        new RAONKEditor(raonkParam);
+    &#60;/script&#62;
+&#60;/div&#62;
+        </pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

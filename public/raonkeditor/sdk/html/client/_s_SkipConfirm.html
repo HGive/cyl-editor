@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>K Editor Developer Manual</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link href="../../css/sdkContents.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="raonkhelp_content_right">
+<div class="right_con">           
+    <h3 class="title">K Editor :: SkipConfirm</h3>
+    <p class="ttl">
+        XML : &#60;skip_confirm&#62;&#60;new_doc&#62;.....&#60;/new_doc&#62;&#60;/skip_confirm&#62;, Script : SkipConfirm.NewDoc<br />
+        XML : &#60;skip_confirm&#62;&#60;template&#62;.....&#60;/template&#62;&#60;/skip_confirm&#62;, Script : SkipConfirm.Template<br />
+    </p>
+    <p class="txt">
+        <b>Script 설정이 우선 적용됩니다.</b><br />
+        새 문서, 템플릿 선택 시 confirm 사용 여부를 설정합니다.
+    </p>
+    <p class="mttl01">remarks</p>
+        <span class="txt">
+            <span class="firebrick">new_doc</span>&nbsp;&nbsp;기본값은 "0"이고 "1"로 설정 시 새 문서 동작에서 confirm 없이 동작됩니다.<br />
+        </span>
+        <span class="txt">
+            <span class="firebrick">template</span>&nbsp;&nbsp;기본값은 "0"이고 "1"로 설정 시 템플릿 동작에서 confirm 없이 동작됩니다.<br />
+        </span>
+    <p class="mttl01">sample code</p>             
+    <div class="cord">
+        <pre class="pre">
+<b>새 문서, 템플릿 선택 시 confirm 없이 동작되도록 설정합니다.</b>
+
+<b>XML</b>
+
+.....
+&#60;setting&#62;
+    .....
+    &#60;skip_confirm&#62;
+        &#60;new_doc&#62;1&#60;/new_doc&#62;
+        &#60;template&#62;1&#60;/template&#62;
+    &#60;/skip_confirm&#62;
+    .....
+&#60;/setting&#62;
+.....
+
+<b>Script</b>
+
+&#60;script type="text/javascript" src="raonkeditor/js/raonkeditor.js"&#62;&#60;/script&#62;	
+ 
+&#60;!-- ..... 생략 ..... --&#62;
+ 
+&#60;div style="width:900px;height:550px"&#62;  
+    &#60;script type="text/javascript"&#62;
+        var raonkParam = {
+            .....
+            SkipConfirm : {
+                NewDoc: "1",
+                Template: "1"
+            }
+        }
+
+        new RAONKEditor(raonkParam);
+    &#60;/script&#62;
+&#60;/div&#62;
+        </pre>  
+    </div>                   
+    </div>
+</div>
+</body>
+</html>
+

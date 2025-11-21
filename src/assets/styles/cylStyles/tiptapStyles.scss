@@ -1,0 +1,218 @@
+.tiptap p.is-editor-empty:first-child::before {
+    color: rgb(109, 109, 109);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+.tiptap {
+    :first-child {
+        margin-top: 0;
+    }
+
+    /* Table-specific styling */
+    table {
+
+        td:hover,
+        th:hover {
+            background-color: rgba(155, 154, 150, 0.13);
+        }
+
+        /*th {
+            background-color: rgba(182, 182, 182, 0.16);
+        }*/
+
+        .selectedCell:after {
+            background: rgba(224, 224, 224, 0.25);
+            content: "";
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+            position: absolute;
+            z-index: 2;
+        }
+
+        .column-resize-handle {
+            background-color: rgba(85, 153, 255, 0.78);
+            bottom: -2px;
+            pointer-events: none;
+            position: absolute;
+            right: -2px;
+            top: 0;
+            width: 4px;
+        }
+
+        /* row-resize-handle */
+        .row-resize-handle {
+            display: block;
+            height: 3px;
+            background-color: rgba(85, 153, 255, 0.78);
+            width: 972px;
+            z-index: 999;
+        }
+
+        .my-row-highlight {
+            background-color: rgba(255, 200, 0, 0.3);
+            /* 원하는 색상 */
+        }
+    }
+
+    .tableWrapper {
+        margin: 1.5rem 0;
+        overflow-x: auto;
+    }
+
+    .table-wrapper {
+        /* 내부에서 absolute 배치 쓸 때 용이 */
+        /* position: relative; 
+      padding: 0 10px 0 20px; */
+    }
+
+    .my-drag-handle {
+        position: absolute;
+        top: -3px;
+        left: -8px;
+        z-index: 900;
+        /* 나머지 스타일은 원하는 대로 */
+    }
+
+    .table-drag-handle {
+        position: absolute;
+        top: 0px;
+        left: -8px;
+        z-index: 900;
+        /* 나머지 스타일은 원하는 대로 */
+    }
+
+    .my-add-row-button {
+        position: absolute;
+        bottom: -13px;
+        /* 테이블 아래 약간 떨어뜨리기 */
+        right: 9px;
+        width: 97%;
+        /* 테이블 너비 전체 커버 */
+        height: 1%;
+        text-align: center;
+        background: gray;
+        /* 배경이나 모양은 자유롭게 */
+    }
+
+    &.resize-cursor {
+        cursor: ew-resize;
+        cursor: col-resize;
+    }
+
+    &.resize-row-cursor {
+        cursor: row-resize;
+    }
+
+    .table-controls-container button {
+        border: 1px solid #ccc;
+        background: rgb(226, 92, 92);
+        /* 임시로 흰색 */
+        cursor: pointer;
+        z-index: 10;
+        /* 테이블보다 위로 오게 */
+    }
+}
+
+.ProseMirror {
+    :first-child {
+        /* margin-top: 30px; */
+    }
+
+
+    >*,
+    li {
+        /* background:rgba(232, 243, 255, 0.23); */
+        margin: 2px 0;
+        /* box-shadow: 0 0 2px rgb(217, 230, 255); */
+    }
+
+    ul {
+        list-style: disc !important;
+        /* ● bullet 표시 */
+    }
+
+    ol {
+        list-style: decimal !important;
+        /* 숫자 (1,2,3,...) 표시 */
+    }
+
+    /* List styles */
+    ul,
+    ol {
+        padding: 0 0rem;
+        margin: 0.3rem 0rem 0.3rem 0rem;
+
+        li p {
+            margin-top: 0.2em;
+            margin-bottom: 0.2em;
+        }
+    }
+
+    /* Heading styles */
+    h1 {
+        font-size: 2.0rem !important;
+        margin: 0.5rem 0;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+        margin: 0.6rem 0;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        margin: 0.3rem 0;
+    }
+
+    h4,
+    h5,
+    h6 {
+        font-size: 1.5rem;
+    }
+
+    /* Code and preformatted text styles */
+
+    hr {}
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.custom-block-quote{
+    margin: 0 1rem !important;
+}
+
+.hover-area:not(:is(table *, li *, blockquote *)) {
+    position: relative;
+    padding: 0 10px 0 20px;
+}
+
+.hover-area .drag-handle {
+    opacity: 0;
+    pointer-events: none;
+    /* 투명할 때 클릭 방지 */
+    transition: opacity 0.01s ease 0.01s;
+    /* 0.3초 딜레이 후 0.3초 동안 애니메이션 */
+}
+
+.hover-area:hover {
+    .drag-handle:not(:is(table *, li *, blockquote *)) {
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 0.01s ease 0.01s;
+        /* 0.3초 딜레이 후 0.3초 동안 애니메이션 */
+    }
+}
+
+.focus\:outline-none {
+    outline: none !important;
+}

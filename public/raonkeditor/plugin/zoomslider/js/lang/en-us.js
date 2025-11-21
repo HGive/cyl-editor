@@ -1,0 +1,1 @@
+(function(){var a={title:"Image Slider",icon:{p_zoomslider:"Image Slider"}};try{G_KPlugin&&(G_KPlugin.zoomslider.lang=a,RAONKEditor_lang.plugins.zoomslider=a)}catch(b){"undefined"!=typeof RAONWIZDLW&&RAONWIZDLW&&RAONWIZDLW()}})();

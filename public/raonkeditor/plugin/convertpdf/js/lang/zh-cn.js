@@ -1,0 +1,2 @@
+(function(){var a={icon:{p_convertpdf:"\u53e6\u5b58\u4e3aPDF"},topmenu:{p_convertpdf:"\u53e6\u5b58\u4e3aPDF"},message:{empty:"\u4ec0\u4e48\u90fd\u6ca1\u6709\u5199\u3002",error:"\u8f6c\u6362 PDF \u65f6\u51fa\u9519\u3002",agentPdfNotSupported:"\u4e0d\u652f\u6301PDF\u4fdd\u5b58\u529f\u80fd\u3002\n\u8bf7\u5728\u60a8\u7684PC\u4e0a\u5b89\u88c5\u6700\u65b0\u7248\u672c\u7684Edge\u6216Chrome\u6d4f\u89c8\u5668\u3002"}};try{G_KPlugin&&(G_KPlugin.convertpdf.lang=a,RAONKEditor_lang.plugins.convertpdf=a)}catch(b){"undefined"!=
+typeof RAONWIZDLW&&RAONWIZDLW&&RAONWIZDLW()}})();

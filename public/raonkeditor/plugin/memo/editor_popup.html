@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Memo</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+
+    <script type="text/javascript">
+        document.write('<scr' + 'ipt src="../../config/editor_crossdomain_config.js?t=' + (new Date).getTime() + '" type="text/javascript"><\/scr' + 'ipt>');
+
+        var KEDITORTOP = parent;
+        var KEditorLayerFrame = KEDITORTOP.KEDITORDOC.getElementById("raonk_frame_" + KEDITORTOP.G_CURRKEDITOR.ID);
+        if (KEDITORTOP.G_CURRKEDITOR.dialogWindow != null) {
+            KEDITORTOP = KEditorLayerFrame.contentWindow.KEDITORTOP;
+        }
+        var KEditorLayerWin = KEditorLayerFrame.contentWindow;
+
+        document.write('<link href="../' + KEditorLayerWin._k_editor._config.popupCssUrl + '?t=' + KEDITORTOP.RAONKEDITOR.UrlStamp + '" rel="stylesheet" type="text/css" />');
+        document.write('<link href="css' + (KEDITORTOP.RAONKEDITOR.isRelease ? "" : "_dev") + '/popup.css?t=' + KEDITORTOP.RAONKEDITOR.UrlStamp + '" rel="stylesheet" type="text/css" />');
+        if (KEditorLayerWin._k_editor._config.customCssUrlDetailApply == "1") {
+            document.write('<link href="' + KEditorLayerWin._k_editor._config.style.customCssUrl + "?t=" + KEDITORTOP.RAONKEDITOR.UrlStamp + '" rel="stylesheet" type="text/css" />');
+        }
+        document.write('<scr' + 'ipt src="../' + KEditorLayerWin._k_editor._config.dialogJSUrl + '?t=' + KEDITORTOP.RAONKEDITOR.UrlStamp + '" type="text/javascript"><\/scr' + 'ipt>');
+    </script>
+
+    <style type="text/css">
+        .left {
+            width: 30%;
+        }
+        .right {
+            width: 70%;
+        }
+        textarea {
+            width: 99%;
+        }
+        input {
+            width: 98%;
+            height: 18px !important;
+        }
+    </style>
+
+    <script type="text/javascript">
+        var MEMO_PLUGIN = LayerWin.G_KPlugin["memo"];
+        var MEMO_TO_MODIFY = MEMO_PLUGIN.memoToModify;
+        var IS_MODIFY = MEMO_TO_MODIFY ? true : false;
+
+        function page_loaded_event() {
+            setPage();
+        }
+
+        function setPage() {
+            var _skin_name = LayerWin.getDialogSkinName(LayerWin._k_editor);
+            document.getElementById("keditor_dialog_box").className = 'K_edITor_ED_Popup_Type01 K_edITor_PUi_' + _skin_name;
+            document.getElementById("span_title").innerHTML = MEMO_PLUGIN.lang.popup.title;
+
+            KEDITORTOP.RAONKEDITOR.util.addEvent(document.getElementById("btn_ok_a"), 'click', clickedOkButton);
+
+            if (IS_MODIFY) {
+                document.querySelector('#memoTitle').value = MEMO_TO_MODIFY.title;
+                document.querySelector('#memoContent').value = MEMO_TO_MODIFY.content;
+                document.querySelector('#memoEtc').value = MEMO_TO_MODIFY.etc;
+            }
+        }
+
+        // 확인 버튼 눌렀을 때
+        function clickedOkButton(e) {
+            if (IS_MODIFY) {
+                modifyMemoClick();
+            } else {
+                createNewMemoClick();
+            }
+            event_popup_close();
+        }
+
+        // 새로운 메모 삽입
+        function createNewMemoClick() {
+            var title = document.querySelector('#memoTitle').value;
+            var content = document.querySelector('#memoContent').value;
+            var etc = document.querySelector('#memoEtc').value;
+
+            var options = {
+                title: title,
+                content: content,
+                etc: etc
+            };
+            MEMO_PLUGIN.insertMemo(options);
+        }
+
+        // 기존 메모 수정
+        function modifyMemoClick() {
+            var title = document.querySelector('#memoTitle').value;
+            var content = document.querySelector('#memoContent').value;
+            var etc = document.querySelector('#memoEtc').value;
+
+            var options = {
+                title: title,
+                content: content,
+                etc: etc
+            };
+            MEMO_PLUGIN.modifyMemo(options);
+        }
+    </script>
+</head>
+<body style="margin: 0px; padding: 0px;" onload="page_loaded_event();">
+    <div id="keditor_dialog_box" class="editor_popup">
+        <!-- Header -->
+        <div class="EdiTor_Popup_header">
+            <span class="subject" id="span_title">Memo</span><span class="text"></span>
+        </div>
+        <!-- // Header -->
+        <!-- Contents / general -->
+        <div class="EdiTor_Popup_contents">
+            <div class="contents" style="height:180px; overflow:auto;">
+                <div class="con">
+                    <div style="margin-top: 10px">
+                        <table style="width: 90%; margin-left: auto; margin-right:auto;">
+                            <tbody>
+                                <tr style="height: 30px;">
+                                    <td class="left">제목</td>
+                                    <td class="right"><input id="memoTitle" type="text" class="con_input"/></td>
+                                </tr>
+                                <tr style="height: 80px;">
+                                    <td class="left">내용</td>
+                                    <td class="right"><textarea id="memoContent" style="height: 70px;"></textarea></td>
+                                </tr>
+                                <tr style="height: 40px;">
+                                    <td class="left">기타</td>
+                                    <td class="right"><textarea id="memoEtc"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+
+                </div>
+            </div>
+        </div>
+        <!-- // Contents -->
+        <!-- Footer -->
+        <div class="EdiTor_Popup_footer">
+            <a href="javascript:void(0);" style="cursor:pointer;" class="confirm" id="btn_ok_a"><span id="btn_ok">확인</span></a>
+            <a href="javascript:event_popup_close();" class="cancel" id="abtn_cancel"><span id="btn_cancel">취소</span></a>
+        </div>
+        <!-- // Footer -->
+    </div>
+</body>
+</html>

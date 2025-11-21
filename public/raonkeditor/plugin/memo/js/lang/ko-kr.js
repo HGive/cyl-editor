@@ -1,0 +1,1 @@
+(function(){var a={icon:{p_memo:"\uba54\ubaa8",deleteMemo:"\uc0ad\uc81c",modifyMemo:"\uc218\uc815"},context:{p_memo:"\uba54\ubaa8"},popup:{title:"\uba54\ubaa8"},message:{confirmDelete:"\uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"}};try{G_KPlugin&&(G_KPlugin.memo.lang=a,RAONKEditor_lang.plugins.memo=a)}catch(b){"undefined"!=typeof RAONWIZDLW&&RAONWIZDLW&&RAONWIZDLW()}})();

@@ -1,0 +1,1 @@
+(function(){var a={icon:{p_memo:"Memo",deleteMemo:"Delete",modifyMemo:"Modify"},context:{p_memo:"Memo"},popup:{title:"Memo"},message:{confirmDelete:"Do you want to delete it?"}};try{G_KPlugin&&(G_KPlugin.memo.lang=a,RAONKEditor_lang.plugins.memo=a)}catch(b){"undefined"!=typeof RAONWIZDLW&&RAONWIZDLW&&RAONWIZDLW()}})();

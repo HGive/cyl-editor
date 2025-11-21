@@ -1,0 +1,75 @@
+{
+  "type": "doc",
+  "content": [
+      {
+          "type": "heading",
+          "attrs": {
+              "textAlign": "center",
+              "level": 2
+          },
+          "content": [
+              {
+                  "type": "text",
+                  "text": "분석 노트"
+              }
+          ]
+      },
+              {
+                  "type": "table",
+                  "content": [
+                      {
+                          "type": "tableRow",
+                          "content": [
+                              {"type": "tableHeader", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":[80]}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "소속"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":[175]}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{affiliation}}"}]}]},
+                              {"type": "tableHeader", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":[80]}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "직위"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":[175]}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{position}}"}]}]},
+                              {"type": "tableHeader", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":[80]}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "성명"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 1,"rowspan": 1,"colwidth":null}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{name}}"}]}]}
+                          ]
+                      },
+                      {
+                          "type": "tableRow",
+                          "content": [
+                              {"type": "tableHeader","attrs": {"colspan": 1,"rowspan": 1,"colwidth":null}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "제목"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 5,"rowspan": 1,"colwidth":null}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{title}}"}]}]}
+                          ]
+                      },
+                      {
+                          "type": "tableRow",
+                          "content": [
+                              {"type": "tableHeader","attrs": {"colspan": 1,"rowspan": 1,"colwidth":null}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "대상"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 5,"rowspan": 1,"colwidth":null}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{analysis_object}}\n\n\n\n\n\n "}]}]}
+                          ]
+                      },
+                      {
+                          "type": "tableRow",
+                          "attrs": {"rowHeight": "130px"},
+                          "content": [
+                              {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "방법"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 5}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{methods}}\n\n\n\n\n\n "}]}]}
+                          ]
+                      },
+                      {
+                          "type": "tableRow",
+                          "attrs": {"rowHeight": "130px"},
+                          "content": [
+                              {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "분석"}]}]},
+                              {"type": "tableCell", "attrs": {"colspan": 5}, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{analysis}}\n\n\n\n\n\n "}]}]}
+                          ]
+                      },
+                      {
+                          "type": "tableRow",
+                          "content": [
+                              {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "작성일"}]}]},
+                              {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{written_date}}"}]}]},
+                              {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "제출일"}]}]},
+                              {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "{{submission_date}}"}]}]},
+                              {"type": "tableHeader", "content": [{"type": "paragraph", "content": [{"type": "text", "text": " "}]}]},
+                              {"type": "tableCell", "content": [{"type": "paragraph", "content": [{"type": "text", "text": " "}]}]}
+                          ]
+                      }
+                  ]
+              }
+  ]
+}

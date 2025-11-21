@@ -1,0 +1,126 @@
+/* dashboard */
+html {height:100%;}
+body {height:100%;}
+#root {height:100%;}
+
+.dash_main_wrap {width:100%;min-height:100%;background:#f6f7fb;}
+.dash_main { padding:20px 25px; width:100%; display:flex;flex-wrap:wrap;align-items:center;justify-content:center;}
+
+.dash_main_visual {width:100%; display:flex;flex-wrap:wrap;align-items:center;gap:60px; padding:30px;background:#fff;}
+
+
+/* main dashboard count */
+.dash_count {width:600px; display:grid;grid-template-columns: repeat(2, minmax(0, 1fr)); grid-row-gap:10px;grid-column-gap:10px;}
+.dash_count li {width:100%;padding:22px 25px 22px 20px; display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between; border-radius:10px;border:1px solid #bbb;background:#fff;}
+.dash_count li div {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between; width:100%; }
+.dc_title {display:inline-block;font-size:13.5px;color:#666;font-family: "Noto Sans KR Medium";}
+.dc_con {display:inline-block;font-size:25px;color:#111;font-family: "Noto Sans KR Bold";}
+
+.main_content {width:100%; display:flex;flex-wrap:wrap;align-items:center;}
+.dasharea {flex:none;width:50%;padding:0 5px 10px 5px;}
+.main_box {position:relative;min-height:300px; border-radius:7px;border:1px solid #ccc;background:#fff;box-shadow:4px 4px 4px 0px rgba(0, 0, 0, 0.04);}
+.main_box_header {height:50px;padding:0 15px; border-bottom:1px solid #ddd;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+.main_box_body {padding:15px;position:absolute;top:50px;left:0;right:0;bottom:0;}
+.dbh_tit {font-size:15px;color:#111;font-family: "Noto Sans KR Bold";}
+
+/* main dashboard tab */
+.dashnote_box {flex:1; display:inline-block; }
+
+.dashnote_tab_wrap {width:100%; height:45px;border-bottom:1px solid #ccc;margin-bottom:15px; display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;}
+.dashnote_tab { display:inline-flex;gap:7px;}
+.dashnote_tab > li {min-width:160px; height:45px; padding:10px 20px;border-radius:10px 10px 0 0;border:1px solid #ccc;border-bottom:none; color:#666;text-align:center;font-size:16px;font-family:'Noto Sans KR Bold';list-style-type:none;}
+.dashnote_tab > li.over {background:#fff;color:#000;border:1px solid #111;border-bottom:1px solid #fff;}
+.dashnote_tab_btnarea {display:inline-flex;}
+.dashnote_tab_btnarea a {margin-left:4px;}
+body .dtbtn {display:inline-flex;align-items:center; border:1px solid #111;padding:6px 12px;border-radius:5px; color:#111;text-align:center;font-size:15px;font-family:'Noto Sans KR Bold';}
+
+.icon_dash {display:inline-block;width:20px;height:20px; margin-right:7px;}
+.icon_dash_file        {background:url(../img/icon_dash_file.svg) no-repeat top left;background-size:20px;}
+.icon_dash_note        {background:url(../img/icon_dash_note.svg) no-repeat top left;background-size:20px;}
+.icon_dash_weboffice   {background:url(../img/icon_dash_weboffice.svg) no-repeat top left;background-size:20px;}
+.icon_dash_ai          {background:url(../img/icon_dash_ai.svg) no-repeat top left;background-size:20px;}
+
+.dntc_label {display:inline-block;margin-bottom:10px; background:#fff;border-radius:15px;padding:5px 15px;color:#111; font-size:14px;color:#111;font-family: "Noto Sans KR Bold";}
+.dntc_title {padding-left:3px; display:block;margin-bottom:10px; font-size:16.5px;color:#111;font-family: "Noto Sans KR Bold";}
+.dntc_list {padding-left:3px; display:block;}
+.dntc_list > li {position:relative;padding-left:10px; display:block;font-size:14px;color:#333;font-family: "Noto Sans KR Regular"; margin-bottom:3px;  list-style-type:none;}
+.dntc_list > li:before {position:absolute;content:'';width:3px;height:3px;background:#111; top:8px;left:0;}
+
+
+.dashnote_con_wrap {display:block;}
+.dashnote_con {display:none;}
+.dashnote_con.over {display:block;}
+
+.dashnote_con_list {display:grid;grid-template-columns: repeat(3, minmax(0, 1fr)); grid-row-gap:13px;grid-column-gap:13px;}
+.dashnote_con_list > li {display:inline-block; list-style-type:none;}
+.dashnote_con_list > li a {min-height:200px; display:block;padding:20px;background:#e4e5e9;border-radius:10px;}
+
+
+
+/* main table */
+.main_table {table-layout:fixed;width:100%;}
+.main_table thead th {padding:10px 15px;font-size:15px;color:#111;background:#e4e5e9;text-align:center; font-family:'Noto Sans KR Bold';}
+.main_table thead th:first-child {border-radius:5px 0 0 5px;}
+.main_table thead th:last-child {border-radius:0 5px 5px 0;}
+
+.main_table tbody tr:first-child td {padding:10px 5px 0 5px;height:40px;}
+.main_table tbody td {padding:0 5px;height:35px;font-size:15px;color:#111;text-align:center;}
+.main_table tbody td a {color:var(--basic-color);font-family: "Nanum Gothic Bold";}
+
+
+@media screen and (max-width: 1700px) {
+    .dash_count {width:500px;}
+}
+
+@media screen and (max-width: 1450px) {
+    .dash_main_visual {gap:40px;padding:20px;}
+    .dash_count {width:400px;}
+    .dash_count li {padding: 22px 15px 22px 15px;}
+
+    body .dtbtn {padding:6px 8px;}
+
+    .dash_main {padding: 20px 15px;}
+}
+
+@media screen and (max-width: 1300px) {
+    .dash_main_visual {gap:30px;}
+    .dashnote_tab > li {min-width:140px;padding:10px 10px; font-size:14px;}
+    .dashnote_con_list > li a {padding:15px;}
+    .dash_count {width:380px;}
+
+    .dntc_title {font-size:16.5px;}
+    .dntc_list > li {font-size:14px;}
+
+    .icon_dash {margin-right:5px;}
+    body .dtbtn {padding: 6px 6px;font-size:14px;}
+}
+
+@media screen and (max-width: 1200px) {
+    .dash_count {width:300px;}
+    .dash_count li {padding: 12px 10px;}
+    .dash_count li div {flex-direction:column;align-items:flex-start;}
+    .dc_title {font-size:13px;}
+
+}
+
+@media screen and (max-width: 1100px) {
+    .dash_count {width: 100%; display:grid;grid-template-columns: repeat(3, minmax(0, 1fr)); grid-row-gap:10px;grid-column-gap:10px;}
+    .dashnote_box {flex: auto; width:100%;}
+}
+
+@media screen and (max-width: 800px) {
+    .dashnote_tab_wrap {flex-direction:column-reverse; height:auto;border-bottom:none;}
+    .dashnote_tab {display:flex;width:100%; height:45px;border-bottom: 1px solid #ccc;}
+    .dashnote_tab_btnarea {display:grid;grid-template-columns: repeat(2, minmax(0, 1fr)); grid-row-gap:5px;grid-column-gap:5px; width:100%; margin-bottom:30px;}
+    .dashnote_tab_btnarea a {width:100%;margin-left:0;}
+    body .dtbtn {padding:9px 13px;}
+
+    .dash_count li {border-radius:10px;}
+
+    .dasharea {width:100%;}
+}
+
+@media screen and (max-width: 700px) {
+    .dashnote_con_list {display:grid;grid-template-columns: repeat(1, minmax(0, 1fr)); grid-row-gap:10px;grid-column-gap:10px;}
+    .dashnote_con_list > li a {min-height:auto;padding:10px 15px;}
+}

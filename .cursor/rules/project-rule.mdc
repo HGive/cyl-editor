@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+
+use @tiptap/react  3.x version.

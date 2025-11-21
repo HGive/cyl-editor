@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="ko" xml:lang="ko" style="margin: 0 auto; width: 100%; max-width: 100%; height: auto;">
+
+<head>
+    <title>RAON K Editor AI editor1</title>
+    <script type="text/javascript">
+        document.write('<scr' + 'ipt src="../../config/editor_crossdomain_config.js?t=' + (new Date).getTime() + '" type="text/javascript"><\/scr' + 'ipt>');
+
+        var KEDITORTOP = parent;
+        var KEditorLayerFrame = KEDITORTOP.KEDITORDOC.getElementById("raonk_frame_" + KEDITORTOP.G_CURRKEDITOR.ID);
+        if (KEDITORTOP.G_CURRKEDITOR.dialogWindow != null) {
+            KEDITORTOP = KEditorLayerFrame.contentWindow.KEDITORTOP;
+        }
+        var KEditorLayerWin = KEditorLayerFrame.contentWindow;
+
+        document.write('<link href="css' + (KEDITORTOP.RAONKEDITOR.isRelease ? "" : "_dev") + '/editor_prompt.css?t=' + KEDITORTOP.RAONKEDITOR.UrlStamp + '" rel="stylesheet" type="text/css" />');
+        if (KEditorLayerWin._k_editor._config.customCssUrlDetailApply == "1") {
+            document.write('<link href="' + KEditorLayerWin._k_editor._config.style.customCssUrl + "?t=" + KEDITORTOP.RAONKEDITOR.UrlStamp + '" rel="stylesheet" type="text/css" />');
+        }
+    </script>
+    <script type="text/javascript">
+        function loaded_event() {
+            document.querySelector("#loadingMsg").innerHTML = KEditorLayerWin.RAONKEditor_lang.plugins.ai.message.loading;
+            document.querySelector("#insertAll").innerHTML = KEditorLayerWin.RAONKEditor_lang.plugins.ai.btn.insertAll;
+            document.querySelector("#insertSelectedText").innerHTML = KEditorLayerWin.RAONKEditor_lang.plugins.ai.btn.insertSelectedText;
+            document.querySelector("#questionArea").placeholder = KEditorLayerWin.RAONKEditor_lang.plugins.ai.message.needContent;
+        }
+        function insert(cmd) {
+            var data;
+            if (cmd == 'insertSelectedText') {
+                data = getSelectedContent().text;
+                if (data == '') {
+                    alert("삽입할 영역을 선택하세요.");
+                    return;
+                }
+            }
+            KEditorLayerWin.G_KPlugin.ai.executeCommands(KEditorLayerWin._k_editor.ID, {menu: cmd, data: data});
+        }
+        function getFirstRange_ai() {
+            retValue = {};
+            var rangy = KEditorLayerWin.rangy;
+            var _iframeWin = window;
+            var _iframeDoc = window.document;
+            try {
+                var sel = rangy.getSelection(_iframeWin);
+                retValue.sel = sel;
+
+                if (sel.rangeCount == 0) {
+                    var range = rangy.createRange(_iframeDoc);
+                    sel = rangy.getSelection(_iframeWin);
+                    sel.setSingleRange(range);
+
+                    retValue.sel = sel;
+                    retValue.range = range;
+                } else {
+                    retValue.range = sel.getRangeAt(0);
+
+                    if (KEDITORTOP.RAONKEDITOR.browser.chrome
+                        && retValue.range.startContainer == retValue.range.endContainer && retValue.range.startOffset == retValue.range.endOffset
+                        && retValue.range.startContainer.tagName && retValue.range.startContainer.tagName.toLowerCase() == 'br') {
+
+                        if (retValue.range.startContainer.parentNode && retValue.range.startContainer.parentNode.lastChild == retValue.range.startContainer) {
+                            retValue.range.setStartBefore(retValue.range.startContainer);
+                            retValue.range.setEndBefore(retValue.range.endContainer);
+                            retValue.sel.removeAllRanges();
+                            retValue.sel.addRange(retValue.range);
+                        }
+                    }
+                }
+            } catch (e) {
+                try {
+                    var range = rangy.createRange(_iframeDoc);
+                    sel = rangy.getSelection(_iframeWin);
+                    sel.setSingleRange(range);
+
+                    retValue.sel = sel;
+                    retValue.range = range;
+                } catch (ee) {
+                    // 소스코드 점검 결과 오류 상황 대응 부재로 인하여 로직 추가 by hsi 23.10.05
+                    typeof (RAONWIZDLW) != 'undefined' && RAONWIZDLW && RAONWIZDLW();
+                }
+            }
+
+            return retValue;
+        }
+        function getSelectedContent() {
+            try {
+                var retValue = {
+                    text: "",
+                    html: ""
+                };
+
+                var Range = getFirstRange_ai();
+                var selObjectText = Range.range;
+
+                if (selObjectText != null && selObjectText.collapsed == false) {
+                    var htmlClone = selObjectText.cloneContents()
+                    if (htmlClone) {
+                        // html
+                        var dummyDiv = document.createElement("div");
+                        dummyDiv.appendChild(selObjectText.cloneContents());
+                        retValue.html = dummyDiv.innerHTML;
+
+                        var pNode = dummyDiv.getElementsByTagName('p');
+                        var pNodeLen = pNode.length;
+                        for (var i = 0; i < pNodeLen; i++) {
+                            var oneNode = pNode[i];
+                            if (oneNode.textContent == '') {
+                                var iHtml = oneNode.innerHTML;
+                                if ((new RegExp('<br.*\\n*<br', 'gim')).test(iHtml) == false) {
+                                    oneNode.innerHTML = '';
+                                }
+                            }
+                        }
+
+                        var _value = dummyDiv.innerHTML;
+
+                        _value = _value.replace(/\r/g, '');
+                        _value = _value.replace(/[\n|\t]/g, '');
+                        _value = _value.replace(/[\v|\f]/g, '');
+
+                        _value = _value.replace(/<p><br><\/p>/gi, '\n');
+                        _value = _value.replace(/<P>&nbsp;<\/P>/gi, '\n');
+
+                        _value = _value.replace(/<br(\s)*\/?>/gi, '\n');
+                        _value = _value.replace(/<br(\s[^\/]*)?>/gi, '\n');
+
+                        _value = _value.replace(/<\/p(\s[^\/]*)?>/gi, '\n');
+                        _value = _value.replace(/<\/li(\s[^\/]*)?>/gi, '\n');
+                        _value = _value.replace(/<\/tr(\s[^\/]*)?>/gi, '\n');
+                        _value = _value.replace(/<\/h[1-5](\s[^\/]*)?>/gi, '\n');
+
+                        // 마지막 \n은 제거
+                        var nIdx = _value.lastIndexOf('\n');
+                        if (nIdx > -1 && _value.substring(nIdx) == '\n') {
+                            _value = _value.substring(0, nIdx);
+                        }
+
+                        _value = KEditorLayerWin.removeStripTags(_value, null);
+                        _value = KEditorLayerWin.unhtmlSpecialChars(_value);
+
+                        retValue.text = _value;
+
+                        dummyDiv = null;
+                        dummyDiv = undefined;
+                    }
+                }
+                return retValue;
+                
+            } catch (raonkexception) {
+                // 소스코드 점검 결과 오류 상황 대응 부재로 인하여 로직 추가 by hsi 23.10.05
+                typeof (RAONWIZDLW) != 'undefined' && RAONWIZDLW && RAONWIZDLW();
+            }
+        }
+    </script>
+</head>
+
+<body class="raonk_ai_context" scroll="no" oncontextmenu="return false" onload="loaded_event()">
+    <div id="ai_iframe_bg" class="ai_iframe_bg">
+        <div class="aiInputOnly">
+            <div class="answerContainer" style="display: none;">
+                <div class="answerBg">
+                    <div id="answerArea"></div>
+                </div>
+                <div class="btnInseltArea" style="display: none;"><a class="btnInselt" id="insertAll" href="javascript:insert('insertAll');"></a><a class="btnInselt" id="insertSelectedText" href="javascript:insert('insertSelectedText')"></a></div>
+            </div>
+            <div id="inputContainer">
+                <span class="ai_triangle"></span>
+                <div class="loading" style="display: none;">
+                    <video src="./images/loading_ai.mp4" muted="" autoplay="" playsinline="" loop=""></video>
+                    <p id="loadingMsg"></p>
+                </div>
+                <div class="inputArea">
+                    <span class="icon"></span>
+                    <textarea id="questionArea" placeholder=""></textarea>
+                    <button id="sendBtn" class="sendBtn"></button>
+                </div>
+            </div>
+        </div>
+        <div id="menuContainer" class="K_EDitoR_popup">
+            <div id="ai_main" class="K_EDitoR_EDP ai_main">
+                <div id="" class="KEd_popup K_edITor_green">
+                    <dl id="div_ai_main"></dl>
+                </div>
+            </div>
+            <!--style="top: 94px;"-->
+            <div id="ai_sub" class="K_EDitoR_EDP_s ai_sub">
+                <div class="KEd_popup K_edITor_green">
+                    <dl id="div_ai_sub" class="div_ai_sub_contract"></dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

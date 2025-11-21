@@ -1,0 +1,68 @@
+/* OPMS LEFT*/
+.opms-left {display:inline-block;width:210px; height:100%;border-right:1px solid #e5e5e5;background:#f9fafc;vertical-align:top;}
+.opms-left .opms-menu-group {list-style:none;}
+
+
+.leftmenu_title {display:flex;flex-wrap:wrap;align-items:center; padding:0 15px;height:50px;font-size:17px;color:#111;text-align:left;font-family: "Noto Sans KR Bold";}
+
+.lnb {display:block;padding:5px 15px 15px 15px;overflow-y:auto;}
+
+.lnb_2depth {padding:10px 15px;background:#e8eefa;border-radius:7px;color:#111;font-family: "Noto Sans KR Medium";}
+
+.opms-left .opms-menu-page {padding-top:10px;}
+.opms-left .opms-menu-page > li {padding:5px 15px;}
+.opms-left .opms-menu-page > li a:hover {color:#254ed0;}
+.opms-left .opms-menu-page {list-style-type: none;}
+
+
+/*opms*/
+.content-body .opms-tree-left {
+    display: inline-block;
+    width: 30%;
+    vertical-align: top;
+}
+
+.content-body .opms-detail-right {
+    display: inline-block;
+    width: 70%;
+    vertical-align: top;
+}
+
+.content-body .opms-detail-right .detail-info {
+    padding-left: 0;
+    margin: 0;
+    border-top: 1px solid #111;
+}
+
+.content-body .opms-detail-right .detail-info .detail-info-row {
+    display: table;
+    padding: 0;
+    width: 100%;
+    border: 0;
+    margin-bottom: 0;
+}
+
+.content-body .opms-detail-right .detail-info .detail-info-row b{
+    display: table-cell;
+    font-family: 'Noto Sans KR Bold', sans-serif;
+    width: 25%;
+    font-size: 14px;
+    background: #f1f1f1;
+    text-align: center;
+    color: #111;
+    padding: 2px 7px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ccc;
+    vertical-align: middle;
+    word-break: keep-all;
+}
+
+.content-body .opms-detail-right .detail-info .detail-info-row span{
+    display: table-cell;
+    width: 75%;
+    font-size: 12px;
+    border-bottom: 1px solid #ccc;
+    padding: 2px 7px;
+    vertical-align: middle;
+    word-break: keep-all;
+}
