@@ -1,6 +1,7 @@
 # Vite + React 프로젝트
 
 이 프로젝트는 더 빠른 개발 및 빌드 성능을 위해 Create React App에서 [Vite](https://vitejs.dev/)로 마이그레이션되었습니다.
+tiptap 에디터 도입을 위해 typescript를 추가하였습니다. (기존 소스는 .js 파일을 유지했습니다.)
 
 ## 사용 가능한 스크립트
 
