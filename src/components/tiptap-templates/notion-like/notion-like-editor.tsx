@@ -103,11 +103,13 @@ import jsonContent from "./data/content.json"
 import jsonContent2 from "./data/content2.json"
 
 export interface NotionEditorProps {
+  pageInfo: any
   room: string
   placeholder?: string
 }
 
 export interface EditorProviderProps {
+  pageInfo: any
   placeholder?: string
   aiToken: string | null
 }
@@ -198,7 +200,7 @@ export const EditorProvider = forwardRef<
   NotionEditorHandle,
   EditorProviderProps
 >(function EditorProvider(
-  { placeholder = "Start writing...", aiToken },
+  { pageInfo, placeholder = "Start writing...", aiToken },
   ref,
 ) {
   //const { user } = useUser()
@@ -335,7 +337,7 @@ export const EditorProvider = forwardRef<
             />
           </div>
 
-          <NotionEditorSidebar editor={editor} isVisible={isSidebarVisible} />
+          <NotionEditorSidebar editor={editor} isVisible={isSidebarVisible} pageInfo={pageInfo} />
         </div>
       </EditorContext.Provider>
     </div>
@@ -347,7 +349,7 @@ export const EditorProvider = forwardRef<
  */
 export const NotionEditor = forwardRef<NotionEditorHandle, NotionEditorProps>(
   function NotionEditor(
-    { room: _room, placeholder = "Start writing..." },
+    { pageInfo, room: _room, placeholder = "Start writing..." },
     ref,
   ) {
     return (
@@ -356,6 +358,7 @@ export const NotionEditor = forwardRef<NotionEditorHandle, NotionEditorProps>(
           {/* <CollabProvider room={room}> */}
           <AiProvider>
             <NotionEditorContent
+              pageInfo={pageInfo}
               placeholder={placeholder}
               ref={ref}
             />
@@ -372,8 +375,8 @@ export const NotionEditor = forwardRef<NotionEditorHandle, NotionEditorProps>(
  */
 export const NotionEditorContent = forwardRef<
   NotionEditorHandle,
-  { placeholder?: string }
->(function NotionEditorContent({ placeholder }, ref) {
+  { pageInfo: any, placeholder?: string }
+>(function NotionEditorContent({ pageInfo, placeholder }, ref) {
   // const { provider, ydoc } = useCollab()
   const { aiToken } = useAi()
 
@@ -383,6 +386,7 @@ export const NotionEditorContent = forwardRef<
 
   return (
     <EditorProvider
+      pageInfo={pageInfo}
       placeholder={placeholder}
       aiToken={aiToken}
       ref={ref}

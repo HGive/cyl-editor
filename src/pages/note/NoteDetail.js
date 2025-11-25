@@ -748,7 +748,7 @@ const NoteDetail = () => {
                                         <Editor option={editorOption}/>
                                     </div> :
                              Object.keys(editorOption).length > 0 && pageInfo.page_cd != '' && pageInfo.page_wr_mode === 'A' && pageInfo.page_status != 'C'
-                                ? <NotionEditor ref={editorRef} room="my-document-room" placeholder="Start writing..." /> :
+                                ? <NotionEditor pageInfo={pageInfo} ref={editorRef} room="my-document-room" placeholder="Start writing..." /> :
                              pageInfo.page_cd != '' && (pageInfo.page_wr_mode === 'F' || (pageInfo.page_wr_mode === 'E' && pageInfo.page_status === 'C') || (pageInfo.page_wr_mode === 'A' && pageInfo.page_status === 'C')) || (pageInfo.page_wr_mode === 'O' && (pageInfo.page_status === 'C' || pageInfo.page_status === 'A'))
                                 ? <div className="page-view">
                                     <PdfView ref={pdfRef}/>

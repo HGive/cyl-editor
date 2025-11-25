@@ -9,11 +9,13 @@ const SIDEBAR_MAX_WIDTH = 700
 export type NotionEditorSidebarProps = {
   editor: TiptapEditor | null
   isVisible: boolean
+  pageInfo: any
 }
 
 export function NotionEditorSidebar({
   editor,
   isVisible,
+  pageInfo,
 }: NotionEditorSidebarProps) {
   const [sidebarWidth, setSidebarWidth] = useState(420)
   const [isResizingSidebar, setIsResizingSidebar] = useState(false)
@@ -95,7 +97,7 @@ export function NotionEditorSidebar({
         style={{ width: `${sidebarWidth}px` }}
       >
         <NotionEditorSidebarHeader />
-        <NotionEditorSidebarBody editor={editor} />
+        <NotionEditorSidebarBody editor={editor} pageInfo={pageInfo} />
       </aside>
     </>
   )
